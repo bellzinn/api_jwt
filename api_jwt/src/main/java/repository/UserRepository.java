@@ -1,5 +1,13 @@
 package repository;
 
-public class UserRepository {
+import java.util.Optional;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import model.User;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+
+	Optional<User> FindByEmail(String Email);
+	
 }
